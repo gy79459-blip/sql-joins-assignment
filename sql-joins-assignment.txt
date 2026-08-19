@@ -1,0 +1,110 @@
+1. Display all employees and departments
+SELECT e.emp_name, d.dept_name
+FROM employees e
+JOIN departments d
+ON e.dept_id = d.dept_id;
+
+
+2. Display all department names and employee names
+SELECT d.dept_name, e.emp_name
+FROM departments d
+LEFT JOIN employees e
+ON d.dept_id = e.dept_id;
+
+
+3. Display department names, employee names, and locations
+SELECT d.dept_name, e.emp_name, d.location
+FROM departments d
+LEFT JOIN employees e
+ON d.dept_id = e.dept_id;
+
+
+4. Display department budgets with employee salaries
+SELECT d.dept_name, d.budget, e.emp_name, e.salary
+FROM departments d
+JOIN employees e
+ON d.dept_id = e.dept_id;
+
+
+5. Display all employee names ordered by department
+SELECT d.dept_name, e.emp_name
+FROM employees e
+JOIN departments d
+ON e.dept_id = d.dept_id
+ORDER BY d.dept_name;
+
+
+6. Display all department names ordered by budget
+SELECT dept_name, budget
+FROM departments
+ORDER BY budget;
+
+7. Display employee count department-wise
+SELECT d.dept_name, COUNT(e.emp_id) AS employee_count
+FROM departments d
+LEFT JOIN employees e
+ON d.dept_id = e.dept_id
+GROUP BY d.dept_id, d.dept_name;
+
+ 8. Display total salary department-wise
+SELECT d.dept_name, SUM(e.salary) AS total_salary
+FROM departments d
+JOIN employees e
+ON d.dept_id = e.dept_id
+GROUP BY d.dept_id, d.dept_name;
+
+
+9. Display average salary department-wise
+SELECT d.dept_name, AVG(e.salary) AS average_salary
+FROM departments d
+JOIN employees e
+ON d.dept_id = e.dept_id
+GROUP BY d.dept_id, d.dept_name;
+
+
+10. Display maximum salary department-wise
+SELECT d.dept_name, MAX(e.salary) AS maximum_salary
+FROM departments d
+JOIN employees e
+ON d.dept_id = e.dept_id
+GROUP BY d.dept_id, d.dept_name;
+
+
+ 11. Display minimum salary department-wise
+SELECT d.dept_name, MIN(e.salary) AS minimum_salary
+FROM departments d
+JOIN employees e
+ON d.dept_id = e.dept_id
+GROUP BY d.dept_id, d.dept_name;
+
+
+ 12. Display locations with employee count
+SELECT d.location, COUNT(e.emp_id) AS employee_count
+FROM departments d
+LEFT JOIN employees e
+ON d.dept_id = e.dept_id
+GROUP BY d.location;
+
+
+ 13. Display locations with average salary
+SELECT d.location, AVG(e.salary) AS average_salary
+FROM departments d
+JOIN employees e
+ON d.dept_id = e.dept_id
+GROUP BY d.location;
+
+
+14. Display locations with total salary
+SELECT d.location, SUM(e.salary) AS total_salary
+FROM departments d
+JOIN employees e
+ON d.dept_id = e.dept_id
+GROUP BY d.location;
+
+
+ 15. Display departments and employees sorted by department name
+SELECT d.dept_name, e.emp_name
+FROM departments d
+LEFT JOIN employees e
+ON d.dept_id = e.dept_id
+ORDER BY d.dept_name, e.emp_name;
